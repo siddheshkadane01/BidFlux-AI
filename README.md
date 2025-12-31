@@ -1,42 +1,62 @@
+#+#+#+#+###############################################################################
 # 🚀 BidFlux AI - Real-Time Reverse Auction Platform
 
-A modern, scalable reverse auction platform where buyers create auctions and sellers compete with progressively lower bids. Features real-time updates via Socket.IO and AI-powered bidding insights.
+A modern, scalable reverse auction platform where buyers create auctions and sellers compete with progressively lower bids. Includes real-time updates via Socket.IO and an AI microservice (FastAPI) for placeholder recommendations.
 
-## 🏗️ Architecture Overview
+## 🏗️ Monorepo Structure
 
-### **Microservices Structure**
 ```
 BidFlux_AI/
-├── frontend/          # React + TypeScript + Vite
-├── backend/           # Node.js + Express + Socket.IO
-├── ai-service/        # Python + FastAPI + ML Models
-└── docker-compose.yml # Service orchestration
+├── frontend/          # React + TypeScript + Vite + Tailwind
+├── backend/           # Node.js + Express + TypeScript + Socket.IO
+├── ai-service/        # Python + FastAPI
+└── docker-compose.yml # Docker orchestration
 ```
 
-### **Technology Stack**
+## ▶️ Run (Dev mode, no Docker)
 
-#### Frontend
-- **React 18** with TypeScript for type-safe UI
-- **Vite** for lightning-fast development
-- **Socket.IO Client** for real-time bidding updates
-- **Tailwind CSS** for modern, responsive styling
+### Frontend
+```bash
+cd frontend
+npm install
+cp .env.example .env
+npm run dev
+```
 
-#### Backend (API + Real-time)
-- **Node.js + Express** for REST APIs
-- **TypeScript** for type safety across the backend
-- **Socket.IO** for WebSocket-based real-time communication
-- **MongoDB (Mongoose)** for data persistence
-- **JWT** for secure authentication (access + refresh tokens)
-- **Zod** for request validation
+### Backend
+```bash
+cd backend
+npm install
+cp .env.example .env
+npm run dev
+```
 
-#### AI Service
-- **Python + FastAPI** for high-performance ML API
-- **scikit-learn** for predictive models
-- **Pydantic** for data validation
+### AI service
+```bash
+cd ai-service
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+cp .env.example .env
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
 
-#### Infrastructure
-- **Docker** for containerization of all services
-- **Nginx** as reverse proxy (production)
+## 🐳 Run (Docker)
+
+```bash
+docker-compose up --build
+```
+
+## 🔧 Environment Variables
+
+Each service has its own `.env.example`. Copy it to `.env` and set values.
+
+## 📚 Docs
+
+- `QUICK_START.md`
+- `PROJECT_STRUCTURE.md`
+- `LEARNING_GUIDE.md`
+- `SETUP_COMPLETE.md`
 - **MongoDB Atlas** for cloud database
 - **Redis** (planned) for caching and session management
 
@@ -122,3 +142,78 @@ This project covers:
 ## 📝 License
 
 MIT License - feel free to use for learning and personal projects!
+=======
+# React + TypeScript + Vite
+
+This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the ESLint configuration
+
+If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+
+```js
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+
+      // Remove tseslint.configs.recommended and replace with this
+      tseslint.configs.recommendedTypeChecked,
+      // Alternatively, use this for stricter rules
+      tseslint.configs.strictTypeChecked,
+      // Optionally, add this for stylistic rules
+      tseslint.configs.stylisticTypeChecked,
+
+      // Other configs...
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+
+You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+
+```js
+// eslint.config.js
+import reactX from 'eslint-plugin-react-x'
+import reactDom from 'eslint-plugin-react-dom'
+
+export default defineConfig([
+  globalIgnores(['dist']),
+  {
+    files: ['**/*.{ts,tsx}'],
+    extends: [
+      // Other configs...
+      // Enable lint rules for React
+      reactX.configs['recommended-typescript'],
+      // Enable lint rules for React DOM
+      reactDom.configs.recommended,
+    ],
+    languageOptions: {
+      parserOptions: {
+        project: ['./tsconfig.node.json', './tsconfig.app.json'],
+        tsconfigRootDir: import.meta.dirname,
+      },
+      // other options...
+    },
+  },
+])
+```
+>>>>>>> origin/main

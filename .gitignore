@@ -1,11 +1,13 @@
 # Dependencies
 node_modules/
 **/node_modules/
+
 __pycache__/
 *.pyc
 *.pyo
 *.pyd
 .Python
+
 venv/
 **/venv/
 env/
@@ -14,6 +16,8 @@ ENV/
 # Build outputs
 dist/
 **/dist/
+dist-ssr/
+**/dist-ssr/
 build/
 *.egg-info/
 
@@ -21,22 +25,7 @@ build/
 .env
 .env.local
 .env.*.local
-
-# Frontend tooling
-dist-ssr/
-**/dist-ssr/
 *.local
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-
-# OS
-.DS_Store
-Thumbs.db
 
 # Logs
 logs/
@@ -44,6 +33,8 @@ logs/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
 # Testing
 coverage/
@@ -55,3 +46,20 @@ coverage/
 # Database
 *.sqlite
 *.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
